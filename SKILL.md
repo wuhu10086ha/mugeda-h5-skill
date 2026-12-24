@@ -51,3 +51,20 @@ description: Build, replicate, fix and publish Mugeda （木疙瘩） H5 interac
 ## Submission pack
 - Folder 学号+姓名+作品名称 (title-only until identity supplied), Word with formal link + QR, QR PNG, demo MP4 labelled synthesized if not literal recording, UTF-8 zip flags, distinct version filenames, no internal labels （新客户版/原图版） inside or outside.
 - Superseded packs named do-not-forward; material change = new version, never silently replace.
+
+## Beyond catch games: other H5 types built
+- Product/brand interactive ad (Canva app, 10 pages): cover -> scene -> style -> colour -> title/sticker -> layout -> poster/save/share -> collaboration -> features -> CTA/replay. Pattern: choice-driven assembly, each choice visibly changes next page, ending poster + CTA.
+- Public-welfare story H5 (wildlife, 11 pages): cover -> choose animal -> mini-games -> facts/danger -> name pledge input -> poster with name -> ending/replay. Replicate structure/flow of reference, never copy its assets/text/music.
+- General assignment shape: pages <=12, mobile portrait 640x1008/1030, two-way interaction, submit published link + QR in Word, demo MP4, folder 学号+姓名+作品名称.
+
+## Page/state construction pattern
+- Pre-render each state 640x1030 at 1280x2060, upload base + transparent full-screen patches at (0,0,640x1030), patch opacity 0, hotspots set opacity/jump. Mutually exclusive patches; fade-in works.
+- Shape+text hotspot pairs both need show/hide behaviours, else invisible clickable residue.
+- Text input + display: formula association ""+关联属性 works for name-on-poster.
+- Avoid paid assets/counters/WeChat auth/custom domains/analytics/AI add-ons unless tested and authorized; free tier limits surface late, state them at start.
+- Collapse 智能客服 via 收起客服 in editor to reclaim canvas.
+- Swipe page-turn cannot be disabled in Mugeda; design so swipe bypass does not break state (native positions, no script-placed buttons).
+- Publish flow: 待确认 -> 确认发布 -> 已发布 self-confirmation. Learning edition watermark "该作品仅供学习使用"; free trial removes watermark but caps publishing.
+- Export HTML quota exhausts fast; exported package patching: never resize sprite sheets, verify deployed copy outside, label local replica vs Mugeda preview/export with versioned links.
+- Demo video: locally synthesized walkthrough must be labelled as such, match final rules/score, phone-mode framing, music icon in frame; BGM chosen from candidates by user, check licence/attribution.
+- Taste gate: show 3 polished style options before full build; card-stacked/generic premium rejected. Music/layout/hero chosen from candidates, never swap full set unapproved.
