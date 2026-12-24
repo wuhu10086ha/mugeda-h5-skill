@@ -1,70 +1,67 @@
 ---
 name: mugeda-h5-skill
-description: Build, replicate, fix and publish Mugeda （木疙瘩） H5 interactive works, especially catch games. Use for new-client versions, account/quota checks, preview testing, and submission packs.
+description: 木疙瘩 H5 互动作品全流程：新建、复刻、修复、预览、发布、提交包。适用于接物游戏、互动广告、公益故事、选择组装、海报生成等各类 H5，新客户换版、账号额度检查时使用。
 ---
 
-# Mugeda H5 Skill
+# 木疙瘩 H5 经验总结
 
-## Start: account and quota first
-- Confirm whose account: each client uses their own Mugeda account. Saved login replacement must be warned; credentials only via Secure Vault, never in chat/memory.
-- Before building check: nickname, membership type, works used/limit, publish count, export count, storage, traffic. Free accounts often 15 works / 5 publishes / 2 exports.
-- Works full: screenshot works list for client to choose deletion. Deleting to recycle bin does NOT free quota; permanent deletion needs SMS verification from client. Never delete/modify other works unasked.
-- Never pay/upgrade, buy templates/materials, or publish without explicit go. Publish quota is scarce: batch all changes, preview-verify, save draft, publish once on explicit confirmation.
+## 一、先查账号和额度，再动手
+- 每个客户用客户自己的木疙瘩账号。保存的登录被新账号替换前先提醒；账号密码只走安全卡片，绝不进聊天和记忆。
+- 动手前查清：昵称、会员类型、作品数/上限、发布次数、导出次数、存储、流量。免费版常见上限：作品15、发布5、导出2。
+- 作品满了：把作品列表截图给客户选删哪件。删进回收站不释放额度，必须在回收站彻底删除，彻底删除要客户手机短信验证码。没授权绝不删改客户其他作品。
+- 不付费、不升级、不买模板素材、不发布，除非用户明确说。发布额度稀缺：所有修改攒成一版，预览验完，存草稿，用户明确点头才发布一次。
 
-## New client = new version
-- Every client version must differ from all previous: theme, layout, background, character, items, colours. Reusing lion/background/assets across clients is a defect the user will catch.
-- Show polished UI options first when taste is uncertain (3 options). If user supplies reference image, match its layout exactly, not approximately.
-- Assets must be clear/sharp, full-bleed 640x1030, no white border/frame, no broken images. Pixel/blurry style only if explicitly chosen and still crisp.
-- Character variants: e.g. full-body lion vs lion head only; open/closed mouth pair generated from same image.
+## 二、新客户必须换新版
+- 每个客户的版本必须和之前所有版本都不一样：主题、版式、背景、角色、道具、配色全换。复用上一版狮子/背景是会被当场抓的偷工减料。
+- 审美不确定时先出3个精美风格方案给客户选（例：粘土3D、剪纸、港式复古）。客户给了参考图就严格按参考图版式做，不要大概像。
+- 素材必须清晰锐利，640x1030铺满，无白边无外框，无破图。像素/模糊风只有明确选了才用，且仍要清晰。
+- 角色要成对生成：如全身舞狮与狮子头是两种不同角色；开口/闭口图从同一张图改，保证一致。
 
-## Standard catch-game spec (confirm per client)
-- 640x1030, adaptation "包含" (contain), hide page-turn icon, click/keyboard page-turn off.
-- Home: title, character, 开始游戏 / 游戏规则 buttons.
-- Rules popup: drag to move; yuanbao +5, hongbao +1, bomb -5; 40s, 30 points to pass; 知道了 closes.
-- Same-page countdown 准备开始 3/2/1, no circle/background, no page jump.
-- 40 seconds, timer + orange progress bar shrinking, score red, initial 0.
-- Items independent cycles (yuanbao ~2.6s, hongbao ~2.9s, bomb ~3.2s), independent random x, anti-repeat scoring, whole-body/head collision, caught disappears immediately, missed disappears near feet.
-- Floating text red, staggered (+5 upper-left, +1 centre, -5 upper-right), never overlapping, sign matches score delta.
-- Character draggable horizontally, mouth opens/closes ~0.83s or drag-open/release-close; closed overlay follows without blocking drag.
-- Result: red score, >=30 "开宝纳福，手气不错", <30 "食票不足，再接再厉", 再玩一次 resets via countdown, 返回首页. Buttons native, centred, stable; script must not reposition buttons.
+## 三、做过的 H5 类型与结构
+- 接物游戏（舞狮接福类）：首页开始/规则、规则弹窗、同页倒计时、限时接物计分、结算判定、再玩一次/返回首页。详见第四节。
+- 产品互动广告（可画APP，10页）：封面→场景→风格→配色→标题贴纸→版式→海报保存分享→协作→功能→行动号召/重玩。套路是选择驱动组装，每次选择在下一页看得见变化，结尾海报加行动按钮。
+- 公益故事（野生动物，11页）：封面→选动物→小游戏→知识/危险→姓名宣誓输入→带姓名海报→结尾重玩。复刻参考作品只复刻结构流程互动，素材文案音乐必须原创。
+- 课程作业通用形态：页数不超过12，竖屏640x1008或1030，双向互动，提交发布链接加二维码的Word、演示MP4，文件夹命名学号加姓名加作品名称。
 
-## Implementation lessons
-- Global-script single-page state machine works well: home image native full-screen, script DOM overlay for rules/game/result. Note canvas then shows mainly homepage; logic edits go in script.
-- Script image URLs break easily (broken icons, score 1999-type residue): use material-library URLs, verify in preview screenshot, not editor only. Export mode original assets avoids blur.
-- Collision: read coordinates from moving element itself, not animation group (group top does not follow keyframes). Or poll in script ~50ms.
-- Logic expressions need double braces {{a.top}}, {{rand1}}; unbracketed silently fail. Formula-linked left is overwritten by keyframes; set random left via property-change behaviour too.
-- Reset item by writing top back + new random left; never jump timeline frame.
-- Delete superseded groups/helpers, do not hide: hidden residue shows duplicates/stray digits.
-- Preserve item aspect ratios; verdict text natural width (forced width stretches).
-- Result background/card must match buttons/score bounds exactly; check in preview.
+## 四、接物游戏标准规格（每客户再确认）
+- 640x1030，自适应选包含不选全屏拉伸，隐藏翻页图标，关闭点击/键盘翻页。
+- 首页：标题、角色、开始游戏/游戏规则按钮。
+- 规则弹窗：拖动移动；元宝+5、红包+1、炸弹-5；40秒得30分过关；知道了关闭。
+- 同页倒计时准备开始3/2/1，无圆圈无遮罩，不跳页。
+- 40秒，闹钟加橙色进度条缩短，分数红色，初始0。
+- 道具独立周期（元宝约2.6秒、红包约2.9秒、炸弹约3.2秒）、独立随机横坐标、防重复计分、全身或狮子头碰撞、接住立即消失、漏接在脚边消失。
+- 红色飘字错开：+5左上、+1中间、-5右上，不重叠，正负号与分数变化一致。
+- 角色横向拖动，嘴巴约0.83秒开合或拖动张嘴松手闭嘴；闭口图跟随拖动且不挡拖动。
+- 结算：红色得分，30分及以上开宝纳福手气不错，以下食票不足再接再厉，再玩一次重置走倒计时，返回首页。按钮用原生位置居中稳定，脚本绝不挪按钮。
 
-## Replication across accounts
-- Write checklist from working version first: pages, positions, sizes, text, expressions, triggers, resets, lessons. Rebuild 1:1 against it, audit item by item before preview link. Never rebuild from memory.
+## 五、搭建方法与踩过的坑
+- 全局脚本单页状态机好用：首页图原生铺满，规则/游戏/结算用脚本覆盖层。代价是编辑器画布主要看到首页，改逻辑改脚本，要提前说明。
+- 脚本图片地址最容易破图（小破图图标、分数异常如1999）：用素材库正确地址，导出模式选原始素材防模糊，必须在预览截图里验，不能只看编辑器。
+- 碰撞读正在移动的元素本身坐标，不要读动画组坐标，组坐标不跟关键帧走，碰撞永远不触发；或脚本每50毫秒轮询判定。
+- 逻辑表达式必须双大括号，如 {{a.top}}、{{rand1}}，不加括号静默失效。公式关联的横坐标会被关键帧覆盖，随机横坐标还要用属性变化行为再设一次。
+- 道具重置写回纵坐标加刷新随机横坐标，绝不跳时间轴第一帧，会重启整页计时。
+- 废弃的动画组和辅助层删掉不要隐藏，隐藏残留会在预览里变成重复道具和游离数字。
+- 道具保持原始宽高比；判定文案用自然宽度，强制宽度会拉伸变形。
+- 结算背景卡片必须和得分/判定/按钮边界严丝合缝，预览里逐项核。
+- 页面状态法：每状态预渲染640x1030（出图1280x2060），底图加透明全屏贴片放0,0，贴片透明度0，热区控制显隐跳转；互斥贴片；缓入可用。
+- 形状加热区文字成对出现时，显隐行为两个都要设，否则留隐形可点残留。
+- 输入框加显示：公式关联空字符串加关联属性可实现姓名上到海报。
+- 付费素材/计数器/微信授权/自定义域名/统计/AI插件不用，除非实测可用且用户授权；免费版限制提前说清，不要做到最后才爆。
+- 编辑器里收起智能客服腾画布。滑动翻页木疙瘩关不掉，设计时保证滑过去也不破坏状态。
+- 发布流程：待确认→确认发布→已发布自己确认。学习版有仅供学习水印；免费试用去水印但发布次数受限。
+- HTML导出额度消耗快；导出包打补丁绝不缩放精灵图，部署后从外部打开实玩验证；本地复刻、预览、导出要标注清楚并带版本号链接。
 
-## Preview and publish gates
-- Preview link format: https://www.mugeda.com/client/content_preview.html?id=XXXX (free, unpublished).
-- Full playtest before delivery: rules open/close, countdown, each item score+float, drag/mouth, 40s result, both verdict branches (temporary threshold allowed if restored to 30 and re-saved), replay, home, buttons idle 10s no flicker. Ideally two full games.
-- Screenshot home + game page and show user; user judges by screenshot/link, not claims.
-- Publish only on explicit go for that version; stop means stop. After publish play formal link, report watermark (learning edition), browse limits, quota before/after.
-- Progress: report % + done/remaining/blockers; Bark user on done or stuck >5 min if configured.
+## 六、跨账号复刻
+- 先写复刻清单：每页每元素位置、尺寸、文字、表达式、触发、重置、已踩的坑。照清单一比一重建，逐项审计后再发预览链接。凭记忆重建必把旧版已修的毛病带回来。
 
-## Submission pack
-- Folder 学号+姓名+作品名称 (title-only until identity supplied), Word with formal link + QR, QR PNG, demo MP4 labelled synthesized if not literal recording, UTF-8 zip flags, distinct version filenames, no internal labels （新客户版/原图版） inside or outside.
-- Superseded packs named do-not-forward; material change = new version, never silently replace.
+## 七、预览与发布门槛
+- 预览链接格式 content_preview.html?id=XXXX，免费未发布。
+- 交付前完整实玩：规则开/关、倒计时、每种道具计分加飘字、拖动加嘴巴开合、40秒结算、两个判定分支都验（可临时改阈值，验完恢复30并保存）、再玩一次、返回首页、按钮静置10秒不闪不移。最好连玩两局。
+- 首页加游戏页截图发用户，用户按截图和链接判断，不按口头保证。
+- 只在用户对该版本明确点头后发布；说停就停。发布后实玩正式链接，报告水印、浏览限制、发布前后额度。
+- 进度报告带百分比加已完成/剩余/卡点；做完或卡住超过5分钟按约定推送通知。
 
-## Beyond catch games: other H5 types built
-- Product/brand interactive ad (Canva app, 10 pages): cover -> scene -> style -> colour -> title/sticker -> layout -> poster/save/share -> collaboration -> features -> CTA/replay. Pattern: choice-driven assembly, each choice visibly changes next page, ending poster + CTA.
-- Public-welfare story H5 (wildlife, 11 pages): cover -> choose animal -> mini-games -> facts/danger -> name pledge input -> poster with name -> ending/replay. Replicate structure/flow of reference, never copy its assets/text/music.
-- General assignment shape: pages <=12, mobile portrait 640x1008/1030, two-way interaction, submit published link + QR in Word, demo MP4, folder 学号+姓名+作品名称.
-
-## Page/state construction pattern
-- Pre-render each state 640x1030 at 1280x2060, upload base + transparent full-screen patches at (0,0,640x1030), patch opacity 0, hotspots set opacity/jump. Mutually exclusive patches; fade-in works.
-- Shape+text hotspot pairs both need show/hide behaviours, else invisible clickable residue.
-- Text input + display: formula association ""+关联属性 works for name-on-poster.
-- Avoid paid assets/counters/WeChat auth/custom domains/analytics/AI add-ons unless tested and authorized; free tier limits surface late, state them at start.
-- Collapse 智能客服 via 收起客服 in editor to reclaim canvas.
-- Swipe page-turn cannot be disabled in Mugeda; design so swipe bypass does not break state (native positions, no script-placed buttons).
-- Publish flow: 待确认 -> 确认发布 -> 已发布 self-confirmation. Learning edition watermark "该作品仅供学习使用"; free trial removes watermark but caps publishing.
-- Export HTML quota exhausts fast; exported package patching: never resize sprite sheets, verify deployed copy outside, label local replica vs Mugeda preview/export with versioned links.
-- Demo video: locally synthesized walkthrough must be labelled as such, match final rules/score, phone-mode framing, music icon in frame; BGM chosen from candidates by user, check licence/attribution.
-- Taste gate: show 3 polished style options before full build; card-stacked/generic premium rejected. Music/layout/hero chosen from candidates, never swap full set unapproved.
+## 八、提交包
+- 文件夹学号加姓名加作品名称，身份未给先用作品名；Word放正式链接加二维码，另附二维码图，演示视频如为本地合成必须标注且与最终规则分数一致，手机框取景，音乐图标入镜，背景音乐先出候选给用户挑并核版权标注。
+- 压缩包中文文件名加UTF-8标志，版本文件名互不相同，包内外不出现新客户版/原图版等内部字样。
+- 旧版包明确说不要转发；实质修改出新版本，绝不悄悄替换旧包。
